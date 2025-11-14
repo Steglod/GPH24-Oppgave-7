@@ -8,19 +8,21 @@
   --accentColorThree: #fff6edff; /* Seashell */
 
   /* Størrelse variabler */
-  --tinySpace: 3px
+  --tinySpace: 3px;
   --smallSpace: 8px;
   --mediumSpace: 16px;
   --largeSpace: 24px;
   --fullScreen: 100vh;
 
   /* Skrift variabler */
-  --fontFamily: 'Roboto';
+  --fontHead: "Audiowide";
+  --fontText: "Underdog";
   --fontSize: 18px;
 }
 
 /* -- GLOBAL -- */
 body {
+  background-color: var(--primaryColor);
   margin: 0;
 }
 
@@ -29,23 +31,35 @@ img {
   max-height: 100%;
 }
 
-.button {
-  width: 75px;
-  height: 25px;
-  border: none;
-  border-radius: 10px;
-  transition: 1s;
+h1 {
+  font-family: var(--fontHead);
 }
 
-.hidden {
-  display: none;
+h2 {
+  font-family: var(--fontHead);
 }
+
+p {
+  font-family: var(--fontText);
+}
+
+.button {
+  font-family: var(--fontHead);
+  width: 300px;
+  height: 200px;
+  border: solid;
+  border-radius: 20%;
+
+}
+
+
+
 
 /* -- HEADER -- */
 header {
   display: flex;
   justify-content: space-between;
-  padding: 16px;
+  padding: var(--mediumSpace);
   border-bottom: 3px solid var(--primaryColor);
   position: sticky;
   top: 0;
@@ -73,34 +87,29 @@ header {
 
 /* Hero */
 .sectionHero {
-  display: grid;
-  grid-template-columns:
-  "heroHeading"
-  "heroParagraph heroImg";
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: space-evenly
 }
 .heroHeading {
-  
-  grid-area: heroHeading;
   width: 50%;
   text-align: center;
 }
 
-/*.heroIntro {
+.heroIntro {
   display: flex;
   flex-direction: row;
+  align-content: center;
+  justify-content: space-around;
+} 
 
-} */
-
-.heroParagraph {
-  
-  grid-area: heroParagraph;
-  
+.heroParagraph { 
+  text-align: center;  
 }
 
 .heroImg {
-  
-  grid-area: heroImg;
- 
+  max-width: 50%;
 }
 
 /* Gallery */
@@ -113,11 +122,18 @@ header {
 
 /* Delete */
 
+.sectionDelete {
+  display: flex;
+  align-content: center;
+  justify-content: center;
+}
+
 .deleteButton {
-  background-color: var(--primaryColor);
+  background-color: var(--accentColorThree);
+  transition: 4s;
 }
 .deleteButton:hover {
-  background-color: var(--accentColor);
+  background-color: red;
 }
 
 /* FOOTER */
@@ -139,10 +155,16 @@ header {
   color:var(--primaryColor);
 }
 
+.hidden {
+  display: none;
+}
+
+
 /* -- MEDIA -- */
-@media (max-width: 769px) {
+@media (max-width: 426px) 
+{
   .heroIntro,
-  .aboutIntro,{
+  .aboutIntro {
     flex-direction: column;
     gap: var(--mediumSpace);
     padding: var(--mediumSpace);
