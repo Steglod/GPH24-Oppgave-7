@@ -1,0 +1,150 @@
+/* -- VARIABLES --  */
+:root {
+  /* Farge variabler */
+  --primaryColor: #fcc388ff; /* Peach */
+  --secondaryColor: #ffc5c9ff; /* Tea rose red*/
+  --accentColor: #ffffd1ff; /* Cream */
+  --accentColorTwo: #fee5d0ff; /* Champagne pink*/
+  --accentColorThree: #fff6edff; /* Seashell */
+
+  /* Størrelse variabler */
+  --tinySpace: 3px
+  --smallSpace: 8px;
+  --mediumSpace: 16px;
+  --largeSpace: 24px;
+  --fullScreen: 100vh;
+
+  /* Skrift variabler */
+  --fontFamily: 'Roboto';
+  --fontSize: 18px;
+}
+
+/* -- GLOBAL -- */
+body {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.button {
+  width: 75px;
+  height: 25px;
+  border: none;
+  border-radius: 10px;
+  transition: 1s;
+}
+
+.hidden {
+  display: none;
+}
+
+/* -- HEADER -- */
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 3px solid var(--primaryColor);
+  position: sticky;
+  top: 0;
+  background-color: var(--secondaryColor);
+}
+
+.logo {
+  height: 32px;
+  width: 32px;
+  background-color: var(--secondaryColor);
+}
+
+/* NAV */
+.navList {
+  display: flex;
+  gap: var(--mediumSpace);
+  list-style-type: none;
+  padding-inline-start: 0;
+}
+
+/* -- MAIN -- */
+.section {
+  min-height: 100vh;
+}
+
+/* Hero */
+.sectionHero {
+  display: grid;
+  grid-template-columns:
+  "heroHeading"
+  "heroParagraph heroImg";
+}
+.heroHeading {
+  
+  grid-area: heroHeading;
+  width: 50%;
+  text-align: center;
+}
+
+/*.heroIntro {
+  display: flex;
+  flex-direction: row;
+
+} */
+
+.heroParagraph {
+  
+  grid-area: heroParagraph;
+  
+}
+
+.heroImg {
+  
+  grid-area: heroImg;
+ 
+}
+
+/* Gallery */
+.sectionGallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+}
+
+
+/* Delete */
+
+.deleteButton {
+  background-color: var(--primaryColor);
+}
+.deleteButton:hover {
+  background-color: var(--accentColor);
+}
+
+/* FOOTER */
+/* -- FOOTER -- */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 3px solid var(--primaryColor);
+  padding: var(--mediumSpace);
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--smallSpace);
+  color:var(--primaryColor);
+}
+
+/* -- MEDIA -- */
+@media (max-width: 769px) {
+  .heroIntro,
+  .aboutIntro,{
+    flex-direction: column;
+    gap: var(--mediumSpace);
+    padding: var(--mediumSpace);
+  }
+}
